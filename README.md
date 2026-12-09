@@ -1,49 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>it.cronosmc</groupId>
-  <artifactId>cronosmc-x-animalmc</artifactId>
-  <version>1.0.0</version>
-  <packaging>jar</packaging>
-  <name>CronosMC X AnimalMC</name>
-  <properties>
-    <maven.compiler.release>21</maven.compiler.release>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-  </properties>
-  <repositories>
-    <repository>
-      <id>papermc</id>
-      <url>https://repo.papermc.io/repository/maven-public/</url>
-    </repository>
-    <repository>
-      <id>enginehub</id>
-      <url>https://maven.enginehub.org/repo/</url>
-    </repository>
-  </repositories>
-  <dependencies>
-    <dependency>
-      <groupId>io.papermc.paper</groupId>
-      <artifactId>paper-api</artifactId>
-      <version>1.21.11-R0.1-SNAPSHOT</version>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.sk89q.worldguard</groupId>
-      <artifactId>worldguard-bukkit</artifactId>
-      <version>7.0.14</version>
-      <scope>provided</scope>
-    </dependency>
-  </dependencies>
-  <build>
-    <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.13.0</version>
-        <configuration><release>21</release></configuration>
-      </plugin>
-    </plugins>
-  </build>
-</project>
+# CronosMC X AnimalMC
+
+Plugin Paper 1.21.11 — Java 21 — Maven.
+
+## Funzioni
+- Oggetto spada: se resta nella mano principale per 5 secondi, assegna l'armatura completa in ferro.
+- Lana speciale: piazzabile solo nelle regioni WorldGuard elencate in `pvp-regions`.
+- Polvere di Blaze: apre il menu colori.
+- Colorante: nasconde/mostra gli altri giocatori con tasto destro.
+- Messaggio di benvenuto e oggetti Hub al login.
+- Nomi SMALL CAPS e gradienti arancione/verde.
+
+## WorldGuard e messaggi
+Il plugin non disattiva WorldGuard globalmente e non mostra messaggi propri quando la lana viene usata fuori dalle regioni PvP autorizzate: l'azione viene semplicemente annullata. Dentro le regioni autorizzate, il plugin verifica anche i flag BUILD e BLOCK_PLACE di WorldGuard. Se negati, annulla il piazzamento senza mostrare il messaggio standard di region. Per consentire il piazzamento, configura i flag della regione PvP in WorldGuard (ad esempio `block-place allow` se appropriato).
+
+## Installazione
+1. Installa Paper 1.21.11 e Java 21.
+2. Installa WorldGuard se vuoi il controllo delle regioni.
+3. Compila con `mvn clean package`.
+4. Copia `target/cronosmc-x-animalmc-1.0.0.jar` nella cartella `plugins`.
+5. Avvia il server e modifica `plugins/CronosMCXAnimalMC/config.yml`.
+6. Riavvia il server.
+
+Non ci sono comandi aggiunti dal plugin.
